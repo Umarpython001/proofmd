@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="80" viewBox="0 0 400 80">
+  <rect x="10" y="10" width="40" height="40" rx="8" fill="#10b981">
+    <animate attributeName="x" values="10;350;10" dur="3s" repeatCount="indefinite"/>
+  </rect>
+  <text x="10" y="72" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">SMIL &lt;animate&gt; — square should slide</text>
+</svg>

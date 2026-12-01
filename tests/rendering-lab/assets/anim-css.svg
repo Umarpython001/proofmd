@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="80" viewBox="0 0 400 80">
+  <style>
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .2 } }
+    @keyframes slide { from { transform: translateX(0) } to { transform: translateX(300px) } }
+    .dot { animation: slide 2s ease-in-out infinite alternate; fill: #6366f1 }
+    .txt { animation: pulse 1.5s infinite; font: 600 16px system-ui, sans-serif; fill: #64748b }
+  </style>
+  <circle class="dot" cx="30" cy="30" r="14"/>
+  <text class="txt" x="10" y="72">CSS @keyframes — should move &amp; pulse</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">
+  <style>
+    rect { fill: #f1f5f9 } text { fill: #0f172a; font: 600 16px system-ui, sans-serif }
+    @media (prefers-color-scheme: dark) { rect { fill: #0f172a } text { fill: #f1f5f9 } }
+  </style>
+  <rect width="400" height="60" rx="10"/>
+  <text x="14" y="36">In-SVG prefers-color-scheme (light bg / dark bg?)</text>
+</svg>
