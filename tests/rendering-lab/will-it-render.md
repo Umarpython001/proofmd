@@ -114,3 +114,12 @@ If you see a red rectangle above, inline SVG works.
 ## T15 — Hidden comment (expected: invisible)
 <!-- proofmd:evidence repo=example/test claim="built X" -->
 Nothing should be visible between this line and the end.
+
+## T16 — Custom font embedded inside the SVG (expected: Pacifico handwriting)
+<img src="assets/font-embedded.svg" alt="embedded font test">
+
+## T17 — Custom font converted to shapes (expected: Pacifico handwriting everywhere)
+<img src="assets/font-outlined.svg" alt="outlined text test">
+
+## T18 — JavaScript + API call inside an SVG (expected: "Script did NOT run")
+<img src="assets/script-api.svg" alt="script and API test">

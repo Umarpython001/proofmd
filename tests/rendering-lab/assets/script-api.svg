@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="60" viewBox="0 0 400 60">
+  <text id="t" x="10" y="36" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">Script did NOT run (static text)</text>
+  <script>
+    const t = document.getElementById('t');
+    t.textContent = 'Script ran, calling API...';
+    fetch('https://api.github.com/users/octocat').then(r => r.json())
+      .then(d => { t.textContent = 'API says: ' + d.public_repos + ' repos'; })
+      .catch(() => { t.textContent = 'Script ran, API blocked'; });
+  </script>
+</svg>
