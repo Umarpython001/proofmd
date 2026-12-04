@@ -16,7 +16,8 @@ Create a GitHub profile README that looks designed for one specific developer an
 
 - Never invent achievements, skill levels or contributions. Every claim comes from public evidence or from the user.
 - The design comes from what this developer builds, not from a template.
-- Every SVG is a separate file in `assets/`, with a light and a dark version, shown with `<picture>`.
+- Every visual (headers, images, icons, cards) is a file in `assets/` inside the user's `<username>/<username>` repo, linked with a relative path. Never load one from a hosted service or another site.
+- Every SVG has a light and a dark version, shown with `<picture>`.
 - SVGs contain no scripts, no links and nothing loaded from the internet.
 - Important text also appears as real Markdown, not only inside images.
 - Never overwrite an existing README without the user's approval.
