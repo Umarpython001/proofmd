@@ -42,7 +42,7 @@ For each of the seven, write a complete direction: the world (palette, type, ima
 
 ## 4. Roll
 
-Run `python scripts/roll.py --scope direction --count 7`. It prints one assigned index. Build that direction; do not substitute your favourite. Your top-ranked direction is the one every run converges on, which is why the dice choose.
+Run `python <skill folder>/scripts/roll.py --scope direction --count 7`. It prints one assigned index. Build that direction; do not substitute your favourite. Your top-ranked direction is the one every run converges on, which is why the dice choose.
 
 If `references/worlds.md` exists, the script also deals two challenger worlds from it. For each challenger:
 
