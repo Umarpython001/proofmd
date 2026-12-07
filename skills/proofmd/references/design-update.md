@@ -19,7 +19,7 @@ The current README's own structure counts as one of the five to seven, never mor
 
 ## 2. Roll
 
-Run `python scripts/roll.py --scope structure --count <n>` where `n` is how many structures you listed. It prints three indices: show those three structures, in that order, with the first as the lead. Do not swap in your favourite. The roll is there because your top-ranked structure is the one every run would produce.
+Run `python <skill folder>/scripts/roll.py --scope structure --count <n>` where `n` is how many structures you listed. It prints three indices: show those three structures, in that order, with the first as the lead. Do not swap in your favourite. The roll is there because your top-ranked structure is the one every run would produce.
 
 Skip the roll for a local addition or a precise request ("move projects above the bio"); just do it.
 
