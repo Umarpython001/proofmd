@@ -1,7 +1,10 @@
 """Check a generated profile README for things that break or vanish on GitHub.
 
 Usage:
-    python <skill folder>/scripts/lint.py README.md
+    python <skill folder>/scripts/lint.py README.md [--full]
+
+check.py runs these checks too, plus the ones that need the ledger. Run check.py.
+Hosted-image warnings are grouped per host; --full lists each one.
 
 Checks:
   - HTML that GitHub strips (script, style, iframe, form, ...) and attributes
@@ -14,7 +17,7 @@ Checks:
   - <picture> blocks missing a dark <source> or an <img> fallback.
   - shields.io badges that aren't wrapped in a link.
   - Inside each local SVG: scripts, event handlers, external resources,
-    and foreignObject (unreliable until the render lab confirms it).
+    and foreignObject (unreliable: github-rendering.md says avoid it).
 
 Exit code 1 if any error was found, 0 otherwise. Warnings don't fail.
 Standard library only.
@@ -127,17 +130,13 @@ def check_svg(path, report, shown_as):
     if re.search(r"@import", text, re.I):
         report.error(0, f"{where}: @import won't load inside a README image")
     if re.search(r"<foreignObject\b", text, re.I):
-        report.warn(0, f"{where}: uses <foreignObject>; only keep it if the render lab confirmed it works")
+        report.warn(0, f"{where}: uses <foreignObject>; it renders in Chrome but has Safari bugs: use native SVG instead")
     if not re.search(r"viewBox\s*=", text):
         report.warn(0, f"{where}: has no viewBox, so it may not scale on narrow screens")
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python scripts/lint.py README.md")
-    readme = Path(sys.argv[1])
-    if not readme.exists():
-        sys.exit(f"No file at {readme}")
+def lint(readme):
+    """Run every check on one README. Returns a Report."""
     base = readme.resolve().parent
     text = readme.read_text(encoding="utf-8", errors="replace")
     report = Report()
@@ -204,12 +203,35 @@ def main():
         if src.lower().endswith(".svg") and path.exists() and path not in checked_svgs:
             checked_svgs.add(path)
             check_svg(path, report, src)
+    return report
 
+
+def print_report(report, label, full=False):
+    """Print findings. Hosted-image warnings are grouped per host unless full=True."""
+    hosted = {}
     for kind, line, msg in sorted(report.items, key=lambda item: (item[1], item[0])):
-        where = f"line {line}" if line else "svg"
+        m = re.match(r"hosted image from (\S+):", msg)
+        if m and not full:
+            hosted.setdefault(m.group(1), []).append(line)
+            continue
+        where = f"line {line}" if line else "file"
         print(f"{kind:5}  {where:>9}  {msg}")
+    for host, lines in hosted.items():
+        print(f"WARN   {'hosted':>9}  {len(lines)} image(s) from {host} (lines {', '.join(map(str, lines[:6]))}"
+              f"{'…' if len(lines) > 6 else ''}): keep only if the owner asked; tell them it depends on that server")
     warns = len(report.items) - report.errors
-    print(f"\n{report.errors} error(s), {warns} warning(s) in {readme}")
+    print(f"\n{report.errors} error(s), {warns} warning(s) in {label}")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        sys.exit("Usage: python scripts/lint.py README.md [--full]")
+    readme = Path(args[0])
+    if not readme.exists():
+        sys.exit(f"No file at {readme}")
+    report = lint(readme)
+    print_report(report, readme, full="--full" in sys.argv)
     sys.exit(1 if report.errors else 0)
 
 
