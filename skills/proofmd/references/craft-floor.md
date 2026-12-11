@@ -20,16 +20,17 @@ Check every item before running `lint.py` and before the critique.
 ### Works on GitHub
 
 - Uses only techniques `github-rendering.md` marks Works or Documented.
-- `python scripts/lint.py README.md` reports 0 errors.
+- `python scripts/check.py README.md` reports 0 errors, and every warning has been fixed or has a reason.
 - Every SVG:
-  - comes as a light and dark pair inside `<picture>`, with the light file as the `<img>` fallback;
+  - comes as a light and dark pair inside `<picture>`, with the light file as the `<img>` fallback, and the pair's text is identical;
   - has a `viewBox`, and is sized on the `<img>` (usually `width="100%"`);
   - contains no scripts, links, event handlers, `@import` or files from outside it;
-  - uses fonts embedded as subsets, or text converted to paths, never linked;
+  - uses the skill's bundled fonts through `scripts/fonts.py` (see its header): names and big headings as outlines with `Font.path()`, which needs no font embedded; smaller lines as `<text>` with the font embedded by `style_block()`. Never a linked font. Embed only the fonts that file uses as `<text>`: a divider with no text needs none. Check unusual names first with `fonts.py check <id> "<name>"`;
+  - gets `alt` text even when decorative (`alt="Section divider"`): the lint treats an empty alt as missing;
   - credits each font and its licence in a comment, and uses only openly licensed fonts (such as SIL Open Font License).
 - Files are named `assets/<name>-light.svg` and `assets/<name>-dark.svg`.
 - Hosted images come only from services `github-rendering.md` section 7 allows, each with alt text, and the owner knows which ones depend on someone else's server.
-- Each SVG stays small. There's no documented limit, so aim for under 100 KB and subset fonts to the letters used.
+- Each SVG stays small. There's no documented limit, so aim for under 100 KB: each embedded bundled font adds about 20–45 KB, so use outlines for headings and embed one or two fonts at most.
 
 ### Readable
 
@@ -71,7 +72,7 @@ Check every item before running `lint.py` and before the critique.
 These are what generated READMEs default to. Don't use them unless the owner asks in words:
 
 - "Hi there 👋, I'm …" openings, waving hands, typing-text SVGs.
-- Hosted banners and widgets used as decoration: capsule-render waves, readme-stats cards, streak counters, trophies, visitor counters, the contribution snake. If the owner asks for one, use it (see `github-rendering.md` section 7) and style it to the world where the service allows.
+- Hosted banners and widgets used as decoration: capsule-render waves, trophies, visitor counters, and stats or streak cards in their default colours. If the owner asks for one, use it (see `github-rendering.md` section 7) and style it to the world where the service allows. The activity charts (contribution snake first) are not decoration: `design-flow.md` step 3 always offers them, and the ones the owner confirms go in one Activity module after the work.
 - Technology logo walls: rows of language and framework badges. Show the stack through projects, what was built with what. The contact and socials row is not a logo wall.
 - "Currently learning / ask me about / fun fact" bullet lists, and closing quotes.
 - An emoji on every heading.
