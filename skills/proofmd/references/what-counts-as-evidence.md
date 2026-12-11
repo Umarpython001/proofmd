@@ -27,7 +27,7 @@ Claims inside the owner's own repo READMEs ("used by 200 students", "won X hacka
 
 ## 3. Observed: what to collect and what it shows
 
-`scripts/collect.py` gathers the raw data within the unauthenticated API budget. Its `summary.json` ranks the repos, lists forks the owner has committed to (`forks_with_owner_commits`), and flags names that look like coursework (`coursework_hints`). The hints are guesses: ask, don't decide. Read its output for these signals:
+`scripts/collect.py` gathers the raw data within the unauthenticated API budget and writes `raw/digest.md`: one short page with the profile, a table of every own repo, forks, merged PRs grouped by repo, each in-depth repo's stack, status and commit share, problems in the current README (borrowed or dead widgets, doubled links) and failing workflows in the profile repo. **Read the digest, not the JSON files.** Coursework flags are guesses: ask, don't decide. Read it for these signals:
 
 - **Main languages:** language bytes summed across non-fork repos the owner built, not the per-repo "primary language" label alone.
 - **What their projects are about:** topics, descriptions, repo READMEs, and manifests. Dependencies say more than labels:
@@ -67,7 +67,7 @@ After collecting, write down your inferences, each with the numbers behind it. T
 
 2. **Featured projects.** Multi-select from the strongest four to six, each with its one-line evidence:
    "Which of these should the profile feature?"
-   Example option: "url_shortener: FastAPI + SQLAlchemy, load-tested with Locust".
+   Example option: "typer: a library for building CLIs from Python type hints, with a docs site".
 
 3. **Authorship.** When a repo has several contributors:
    "On team-project, you made 38% of the commits. How should it be described?"
@@ -88,13 +88,22 @@ Record every answer as owner-stated, or as confirmed if it confirmed an inferenc
 
 ## 5. Show the ledger before design
 
-Before any design work, show the owner a short summary grouped by kind, each entry with its source:
+`ledger.py draft` (run right after collect) has already written every candidate fact: the current README's lines and links (doubled URLs fixed), the profile fields, each in-depth repo with its **full detail** (stack table rows, status line, commit share, stars, live link, dependencies), merged PRs grouped by repo with their titles, and your inferences. Apply the interview answers with its commands, never by hand-editing JSON:
 
-- what you will say;
-- what you inferred and they confirmed;
-- what you are leaving out and why.
+```
+ledger.py keep proj-fastapi proj-typer proj-sqlmodel   # featured
+ledger.py drop proj-old-blog --why "owner: not featured"
+ledger.py confirm infer-languages                       # an inference they said yes to
+ledger.py add thesis "Tools where Python type hints do the work" --source interview:remember
+ledger.py set proj-fastapi --claim "FastAPI: a Python web framework for building APIs, based on standard type hints"
+ledger.py summary                                       # what you show the owner
+```
 
-The owner approves it or corrects it. Design starts from the approved ledger only.
+Show the owner `ledger.py summary`, grouped as: what you will say, what they confirmed, what you are leaving out and why. Each kept project lists its details: **the owner approves the details here**, so the build can use a stack item, a status line or a PR title without a second approval later. Drop any detail they don't want shown (`set <id> --detail ...` replaces the list).
+
+The owner approves it or corrects it. Then run `ledger.py approve`: undecided owner-stated lines are kept (their own words carry over), and undecided observed ones are left out. Design starts from the approved ledger only.
+
+Anything the owner says later that will appear on the page (a thesis line from the design questions, a "looking for internships" line) goes in with `ledger.py add` the moment they say it.
 
 ## 6. Ledger entry format
 
@@ -102,13 +111,15 @@ Each entry in `.proofmd/evidence.json`:
 
 ```json
 {
-  "id": "proj-url-shortener",
-  "claim": "Built a URL shortener with FastAPI and SQLAlchemy, load-tested with Locust",
+  "id": "proj-fastapi",
+  "claim": "FastAPI: a Python web framework for building APIs, based on standard type hints",
   "kind": "observed",
-  "sources": ["repo:Umarpython001/url_shortener", "manifest:requirements.txt", "contributors:100%"],
-  "confirmed_by_owner": false,
+  "sources": ["repo:https://github.com/fastapi/fastapi"],
+  "details": ["commits · owner is the top contributor", "live · https://fastapi.tiangolo.com",
+              "stack · Starlette for the web parts, Pydantic for the data parts", "signals · tests, ci_folder, license"],
+  "status": "keep",
   "note": ""
 }
 ```
 
-For owner-stated entries, `sources` names where they said it: `"profile-readme:line 12"`, `"profile-field:bio"`, or `"interview:q3"`.
+`status` is `draft`, `keep` or `dropped`; only `keep` reaches the README. For owner-stated entries, `sources` names where they said it: `"profile-readme:line 12"`, `"profile-field:bio"`, or `"interview:q3"`. `check.py` flags any name or number in the README that no kept entry's claim, details or sources contain.
