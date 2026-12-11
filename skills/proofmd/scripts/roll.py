@@ -1,12 +1,17 @@
-"""Roll which candidate ProofMD builds, so the agent cannot always pick its favourite.
+"""Roll which candidates ProofMD builds, so the agent cannot always pick its favourite.
 
 Usage:
+    python <skill folder>/scripts/roll.py --scope combo --directions 7 --skeletons K1,K2,K4,K5,K9
     python <skill folder>/scripts/roll.py --scope direction --count 7
     python <skill folder>/scripts/roll.py --scope structure --count 6
 
-direction: prints one assigned index (1-based) and, if references/worlds.md
-exists, two challenger worlds dealt from it.
-structure: prints three dealt indices, the first one leads.
+combo: deals seven combos. Each pairs a direction (by index in your ranked
+list, each used once, in random order) with a skeleton (by ID from
+references/skeletons.md; each skeleton is used once before any repeats), plus
+a spare skeleton when one is left over. Draft skeletons are marked [Draft].
+If references/worlds.md exists, also deals two challenger worlds.
+direction: prints one assigned index (1-based) and challengers, as above.
+structure: prints three dealt indices, the first one leads (design-update.md).
 """
 
 import argparse
@@ -15,7 +20,9 @@ import re
 import sys
 from pathlib import Path
 
-WORLDS_FILE = Path(__file__).resolve().parent.parent / "references" / "worlds.md"
+REFERENCES = Path(__file__).resolve().parent.parent / "references"
+WORLDS_FILE = REFERENCES / "worlds.md"
+SKELETONS_FILE = REFERENCES / "skeletons.md"
 
 
 def load_worlds():
@@ -27,29 +34,109 @@ def load_worlds():
     return ["## " + p.strip() for p in parts if p.strip()]
 
 
+def load_skeletons():
+    """Return {id: (name, status)} for each '### K<n>. Name' entry in skeletons.md."""
+    if not SKELETONS_FILE.exists():
+        sys.exit(f"Missing {SKELETONS_FILE}.")
+    text = SKELETONS_FILE.read_text(encoding="utf-8")
+    skeletons = {}
+    for block in re.split(r"^### ", text, flags=re.MULTILINE)[1:]:
+        head = re.match(r"(K\d+)\.\s*(.+)", block)
+        if not head:
+            continue
+        status = re.search(r"\*\*Status:\*\*\s*(\w+)", block)
+        skeletons[head.group(1)] = (head.group(2).strip(), status.group(1) if status else "Draft")
+    return skeletons
+
+
+def print_challengers(rng):
+    worlds = load_worlds()
+    if worlds:
+        print("\nCHALLENGERS (fuse, judge, give a verdict; see design-new-world.md step 4):\n")
+        for world in rng.sample(worlds, min(2, len(worlds))):
+            print(world + "\n")
+    else:
+        print("\nNo references/worlds.md: no challengers this roll.")
+
+
+def deal_skeletons(pool, n, rng):
+    """Deal n skeletons, each used once before any repeats, no two neighbours the same."""
+    dealt = []
+    while len(dealt) < n:
+        batch = pool[:]
+        rng.shuffle(batch)
+        if dealt and len(batch) > 1 and batch[0] == dealt[-1]:
+            batch.append(batch.pop(0))
+        dealt.extend(batch)
+    return dealt[:n]
+
+
+def roll_combo(args, rng):
+    pairs = args.combos
+    min_skeletons = 3
+    if args.directions < pairs:
+        sys.exit(f"List at least {pairs} directions before rolling.")
+
+    library = load_skeletons()
+    if args.skeletons:
+        wanted = [s.strip().upper() for s in args.skeletons.split(",") if s.strip()]
+        unknown = [s for s in wanted if s not in library]
+        if unknown:
+            sys.exit(f"Not in skeletons.md: {', '.join(unknown)}")
+        pool = list(dict.fromkeys(wanted))
+    else:
+        pool = list(library)
+
+    if len(pool) < min_skeletons:
+        sys.exit(f"List at least {min_skeletons} skeletons before rolling.")
+
+    directions = rng.sample(range(1, args.directions + 1), pairs)
+    skeletons = deal_skeletons(pool, pairs, rng)
+    unused = [s for s in pool if s not in skeletons]
+
+    for n, (d, s) in enumerate(zip(directions, skeletons), start=1):
+        name, status = library[s]
+        note = " [Draft]" if status != "Approved" else ""
+        print(f"COMBO {n}: direction {d} + {s} {name}{note}")
+    if unused:
+        s = rng.choice(unused)
+        print(f"SPARE SKELETON: {s} {library[s][0]}")
+        print("  Use the spare only for a combo whose pair can't be built; say why in one line.")
+    else:
+        print("No spare: every skeleton is dealt. If a pair can't be built, swap its skeleton")
+        print("  with another combo's so both can be built, and say why in one line.")
+    print(f"\nBuild and present all {pairs} combos with equal weight, in this order. Do not swap in others.")
+    print_challengers(rng)
+
+
 def main():
     parser = argparse.ArgumentParser(description="ProofMD design roll")
-    parser.add_argument("--scope", choices=["direction", "structure"], required=True)
-    parser.add_argument("--count", type=int, required=True, help="how many candidates you listed")
+    parser.add_argument("--scope", choices=["combo", "direction", "structure"], required=True)
+    parser.add_argument("--count", type=int, help="direction/structure: how many candidates you listed")
+    parser.add_argument("--directions", type=int, help="combo: how many directions you listed")
+    parser.add_argument("--skeletons", help="combo: skeleton IDs that fit this owner, e.g. K1,K2,K4")
+    parser.add_argument("--combos", type=int, default=7, help="combo: how many combos to deal (default 7)")
     args = parser.parse_args()
 
+    rng = random.SystemRandom()
+
+    if args.scope == "combo":
+        if args.directions is None:
+            sys.exit("--scope combo needs --directions.")
+        roll_combo(args, rng)
+        return
+
+    if args.count is None:
+        sys.exit(f"--scope {args.scope} needs --count.")
     if args.scope == "direction" and args.count < 2:
         sys.exit("List at least 2 directions before rolling.")
     if args.scope == "structure" and args.count < 3:
         sys.exit("List at least 3 structures before rolling.")
 
-    rng = random.SystemRandom()
-
     if args.scope == "direction":
         print(f"ASSIGNED INDEX: {rng.randint(1, args.count)}")
         print("Build that direction from your ranked list. Do not substitute your favourite.")
-        worlds = load_worlds()
-        if worlds:
-            print("\nCHALLENGERS (fuse, judge, give a verdict; see design-new-world.md step 4):\n")
-            for world in rng.sample(worlds, min(2, len(worlds))):
-                print(world + "\n")
-        else:
-            print("No references/worlds.md: no challengers this roll.")
+        print_challengers(rng)
     else:
         dealt = rng.sample(range(1, args.count + 1), 3)
         print(f"DEALT INDICES: {', '.join(map(str, dealt))} (index {dealt[0]} leads)")
