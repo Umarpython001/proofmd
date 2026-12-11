@@ -9,27 +9,30 @@ If you can start a subagent, hand the critique to a fresh one. The agent that bu
 - `README.md` and `assets/`;
 - `.proofmd/design.md` (the direction contract);
 - `.proofmd/evidence.json` (the approved ledger);
-- the current README as it was before this run, if there was one;
-- this file, `craft-floor.md` and `github-rendering.md`.
+- the current README as it was before this run, if there was one (`.proofmd/raw/profile_readme.md`);
+- the output of `check.py` and the PNG paths from `shoot.py` (below);
+- this file and `craft-floor.md` (and `github-rendering.md` only if a technique is in doubt).
 
 Don't pass the build conversation. A reviewer who watched the build inherits its excuses.
+
+`check.py` has already done the mechanical part: lint, names and numbers missing from the ledger, small SVG text, unused fonts, mismatched pairs, mixed badges, repeated lines, borrowed or dead widgets, and the snake workflow. The reviewer doesn't redo those. It judges what a script can't: does each sentence say what its ledger entry says (not just use the same words), does the first viewport land, is it distinctive, does the world hold.
 
 Without subagents, review it yourself. First reread the contract and the ledger as if you'd never seen the README, then judge only what's on the page.
 
 ## 2. How to look
 
-Look at the rendered page, not just the source. Check four views:
+Look at pictures, not just the source. Before the review, run:
 
-- light theme at desktop width (about 850 px);
-- dark theme at desktop width;
-- light theme at phone width (about 375 px);
-- dark theme at phone width.
+```
+python <skill folder>/scripts/shoot.py assets/            # every SVG on its theme's background
+python <skill folder>/scripts/shoot.py --page README.md   # the page: light and dark, desktop and phone
+```
 
-The best render runs the README through GitHub's Markdown API (`POST https://api.github.com/markdown`), so stripped HTML disappears as it would on GitHub, then screenshots it in a browser with GitHub's light and dark page colours. The light page uses the `<img>` files and the dark page uses the dark `<source>` files.
+They write PNGs to `.proofmd/shots/` (headless Edge, Chrome or Chromium; works offline for the SVGs). `--page` uses GitHub's Markdown API when online, so stripped HTML disappears as it would on GitHub. Check four views: light and dark, at desktop (about 850 px) and phone (about 375 px) width.
 
-For each animated image, look at the first frame and the finished frame.
+For each animated image, the screenshot is the first frame: it must already be a complete picture.
 
-If you can't render the page, open each SVG on its own on white and on `#0d1117`, and say in the critique that the full README wasn't rendered.
+If no browser is available, open each SVG on white and on `#0d1117` by hand, and say in the critique that the full README wasn't rendered.
 
 ## 3. Score
 
