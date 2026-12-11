@@ -42,7 +42,9 @@ For each of the seven, write a complete direction: the world (palette, type, ima
 
 ## 4. Pick the skeletons that fit
 
-Load `references/skeletons.md`. Following its section 1, list the skeleton IDs that fit this owner's mode and evidence volume. Judge fit by the ledger only, not by which of your seven directions you like: a skeleton is dropped because the ledger can't fill it, never because it clashes with one direction.
+The roll filters by mode for you. You only judge evidence volume: which skeletons need more than the ledger holds (read each one's **Fits** line in `references/skeletons.md` section 7; you don't need the rest of that file yet). Judge fit by the ledger only, not by which of your seven directions you like: a skeleton is dropped because the ledger can't fill it, never because it clashes with one direction.
+
+As a guide: K3 needs 12+ projects; K2 needs rich history; K4 and K5 need real outcomes or numbers; K11 suits only owners with a known body of work.
 
 If fewer than three fit, roll directions alone: `python <skill folder>/scripts/roll.py --scope direction --count 7`. It prints one assigned index, and you derive the arrangement from that direction as before.
 
@@ -51,8 +53,10 @@ If fewer than three fit, roll directions alone: `python <skill folder>/scripts/r
 Run:
 
 ```
-python <skill folder>/scripts/roll.py --scope combo --directions 7 --skeletons <IDs that fit>
+python <skill folder>/scripts/roll.py --scope combo --directions 7 --mode <persuade|read|experience> --drop <IDs the ledger can't fill>
 ```
+
+It prints the skeletons left after filtering, then the combos. (`--skeletons K1,K8,...` names the list yourself instead.)
 
 It deals seven combos: each of your seven directions once, in random order, each paired with a skeleton. Skeletons are each used once before any repeats, and a spare is dealt when one is left over. Build all seven as dealt; do not substitute your favourite direction or skeleton. Your top-ranked pairing is the one every run converges on, which is why the dice choose.
 
@@ -89,7 +93,13 @@ Each option has the same anatomy:
 - first viewport;
 - honest risk, for the direction and for the skeleton.
 
-For each full option, write a preview to `.proofmd/previews/combo-<n>.svg` (light version is enough), so the owner judges pictures, not adjectives. The preview shows the first viewport at full size, then the rest of the skeleton below it as a rough, scaled-down page: each module as a labelled block in the direction's colours, at its real relative height. Also write `.proofmd/previews/index.html` showing every preview side by side with its number and name, and give the owner that one path.
+For each full option, make a preview so the owner judges pictures, not adjectives. Write `.proofmd/previews/spec.json` (format in the header of `scripts/previews.py`): per combo, its palette, a rough SVG sketch of its first viewport (a few shapes and the real name and tagline, drawn in a 960-wide box; light version only), and its modules as `[label with the owner's real content, height, columns]`. Then run:
+
+```
+python <skill folder>/scripts/previews.py .proofmd/previews/spec.json
+```
+
+It draws each combo as `combo-<n>.svg` (the first viewport at full size, then the rest as labelled blocks at their real relative heights) plus `index.html` showing them side by side. Give the owner the `index.html` path. Owners often pick straight from that page, so make every sketch honest about what the real header will show.
 
 Let the owner mix: the direction of one combo with the skeleton of another is a valid pick. Then ask whether to drop, add or swap any module (`skeletons.md` section 1, step 5).
 
