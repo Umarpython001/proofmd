@@ -33,7 +33,7 @@ For an upgrade (`design-update.md`), the look stays fixed and only structures ar
 
 ## 2. What good profile READMEs do
 
-From a study of 205 profile READMEs on 2026-12-11: the owner's three references (ladicodes, Kingvic300, Koded0214h), well-known engineers, and every profile linked from the three largest "awesome profile README" lists. Sources are in `docs/research/05-readme-skeletons.md`.
+From a study of 205 profile READMEs on 2026-12-11: three hand-picked strong profiles (ladicodes, Kingvic300, Koded0214h), well-known engineers, and every profile linked from the three largest "awesome profile README" lists.
 
 - **Almost none show proof.** Only 6 of 205 sampled READMEs put a number (stars, users, downloads) next to a project. 66 use a hosted stats card and 44 a stack of logo badges. The gap ProofMD fills is real.
 - **The strong ones are specific.** Every project line names what it does and one proof: "(387k+ stars)" (steipete), "5M+ devs" (ahmadawais), "1M+ monthly signals" (Koded0214h), "2nd of 200+ teams" (Koded0214h). Vague lines ("passionate about clean code") don't appear in any of them.
@@ -68,7 +68,7 @@ Good profile READMEs are often long. Length is earned by substance, not by addin
 - **Rhythm:** how image and text alternate, and how long each part runs.
 - **Risk:** what it gives up.
 - **Source:** the real profile(s) it was extracted from, or "owner idea".
-- **Status:** Approved or Draft. Drafts can be dealt, marked [Draft]. The ProofMD maintainer approves a skeleton after building it once and checking it in the render lab; the agent never changes a status itself.
+- **Status:** Approved or Draft. Drafts can be dealt, marked [Draft]. The ProofMD maintainer approves a skeleton after building it once and checking it on GitHub; the agent never changes a status itself.
 
 ## 5. Extracting a skeleton from a reference README
 
@@ -106,7 +106,7 @@ Forms marked "SVG" are made by ProofMD as light and dark pairs in `assets/`. Whe
 | M16 | Path | Their career in one line | Owner-stated history | "A → B → C → now" line (SuperSupeng) · SVG path |
 | M17 | How I work | Principles, each backed by a project | Owner-stated principles only | numbered list with links · short code block (Koded) |
 | M18 | Stack | Tools, grouped by use | Languages and tools from the ledger | aligned code block (Koded) · table of grouped badges (Ladi) · SVG |
-| M19 | Activity | A view of their GitHub record | Observed activity | SVG made from the ledger with an "as of" date · hosted widget only if the owner asks |
+| M19 | Activity | A view of their GitHub record | The owner's yes to the activity-charts question (`design-flow.md` step 3) | contribution snake from their own repo (suggested first) · stats, top-languages and streak cards in the palette's colours · SVG made from the ledger with an "as of" date |
 | M20 | Archive | Everything else, kept out of the way | Remaining projects or history | `<details>` with a count in the summary ("40 more projects") |
 | M21 | Support | Sponsoring or tipping | Owner's sponsor links | one line + badge |
 | M22 | Invitation | Who should reach out, about what, and how | Owner-stated | 1 to 2 sentences + link row |
@@ -116,6 +116,7 @@ Module rules:
 - Never invent a number, placing, role or principle to fill a module. Drop the module instead.
 - One form per module. Don't mix cards and one-liners inside one module.
 - Stack (M18) and Activity (M19) never come before the owner's work (M5 to M11).
+- Every skeleton can take an Activity module (M19) near its end, whether or not its sketch shows one. Add it when the owner said yes to any activity chart.
 
 ## 7. Skeletons
 
