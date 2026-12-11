@@ -39,3 +39,6 @@ scratch/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Practice runs and references: kept locally, not on GitHub
+practice/
