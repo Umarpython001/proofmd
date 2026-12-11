@@ -1,0 +1,147 @@
+# AY Language - Go Implementation
+
+A clean, simple, and highly customizable programming language that compiles to JavaScript.
+
+## ✨ Features
+
+- **Clean Syntax**: Minimal, readable code structure
+- **Simplicity First**: Easy to learn and use
+- **Customizable**: Flexible language constructs
+- **JavaScript Output**: Compiles to efficient JavaScript
+- **Rich Built-ins**: Comprehensive standard library
+
+## 🚀 Installation
+
+Install AY using Go:
+
+```bash
+go install github.com/MikeyA-yo/ay-go@latest
+```
+
+## 📖 Quick Start
+
+### Hello World
+```ay
+print("Hello, World!")
+```
+
+### Variables and Operations
+```ay
+l name = "AY Language"
+l version = 1.0
+l isAwesome = true
+
+print("Welcome to", name, "v" + version)
+```
+
+### Functions
+```ay
+f greet(name) {
+    print("Hello,", name + "!")
+    return "Greeting sent"
+}
+
+greet("Developer")
+```
+
+### Arrays and Loops
+```ay
+l numbers = [1, 2, 3, 4, 5]
+l sum = 0
+
+for (l i = 0; i < len(numbers); i++) {
+    sum += numbers[i]
+}
+
+print("Sum:", sum)
+```
+
+### Compound Assignment
+```ay
+l count = 10
+count += 5    // Addition assignment
+count -= 2    // Subtraction assignment
+count *= 3    // Multiplication assignment
+count /= 2    // Division assignment
+count %= 4    // Modulo assignment
+```
+
+## 💻 Usage
+
+### Compile and Run
+```bash
+# Compile AY file to JavaScript
+ay-go myprogram.ay
+
+# Run the generated JavaScript
+node myprogram.js
+```
+
+### Example Program
+```ay
+l fibonacci = [0, 1]
+
+for (l i = 2; i < 10; i++) {
+    fibonacci[i] = fibonacci[i-1] + fibonacci[i-2]
+}
+
+print("Fibonacci sequence:", fibonacci)
+```
+
+## 🏗️ Language Syntax
+
+| Feature | Syntax | Example |
+|---------|--------|---------|
+| Variables | `l name = value` | `l x = 42` |
+| Functions | `f name(params) { }` | `f add(a, b) { return a + b }` |
+| Arrays | `[item1, item2]` | `l arr = [1, 2, 3]` |
+| Conditionals | `if (condition) { }` | `if (x > 0) { print("positive") }` |
+| Loops | `for (init; test; update) { }` | `for (l i = 0; i < 10; i++) { }` |
+| Comments | `// comment` | `// This is a comment` |
+
+## 📚 Built-in Functions
+
+AY comes with a rich standard library:
+
+- **Math**: `sin()`, `cos()`, `sqrt()`, `rand()`, `abs()`
+- **String**: `upper()`, `lower()`, `split()`, `join()`
+- **Array**: `push()`, `pop()`, `len()`, `sort()`, `filter()`, `map()`
+- **I/O**: `print()`, `input()`, `read()`, `write()`
+- **Date/Time**: `now()`, `timestamp()`, `dateAdd()`
+- **HTTP**: Built-in HTTP utilities
+- **Timers**: `Timeout()`, `Interval()`
+
+## 🛠️ Development
+
+### Building from Source
+```bash
+git clone https://github.com/MikeyA-yo/ay-go.git
+cd ay-go
+go build .
+```
+
+### Running Tests
+```bash
+go test ./...
+```
+
+## 🎯 Design Philosophy
+
+AY focuses on:
+- **Readability**: Code should be easy to read and understand
+- **Simplicity**: Minimal syntax without sacrificing functionality  
+- **Flexibility**: Customizable to fit different programming styles
+- **Performance**: Efficient compilation to JavaScript
+- **Developer Experience**: Clear error messages and helpful tooling
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+**AY Language** - Where clean syntax meets powerful functionality.

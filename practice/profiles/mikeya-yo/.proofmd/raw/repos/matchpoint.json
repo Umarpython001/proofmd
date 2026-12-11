@@ -1,0 +1,64 @@
+{
+  "name": "matchpoint",
+  "url": "https://github.com/MikeyA-yo/matchpoint",
+  "description": "Customer to Product matching made super easy",
+  "homepage": "https://matchpoint-beige.vercel.app",
+  "topics": [],
+  "stars": 0,
+  "forks": 0,
+  "created_at": "2026-10-20T11:15:13Z",
+  "pushed_at": "2026-10-22T19:31:37Z",
+  "primary_language": "Python",
+  "fork": false,
+  "coursework_hint": false,
+  "languages": {
+    "Python": 290476,
+    "TypeScript": 276845,
+    "CSS": 35445,
+    "Jinja": 3117,
+    "Dockerfile": 795,
+    "HTML": 759
+  },
+  "contributors": [
+    {
+      "login": "Olaiwonismail",
+      "commits": 38
+    },
+    {
+      "login": "MikeyA-yo",
+      "commits": 19
+    }
+  ],
+  "owner_commits": 19,
+  "total_commits": 57,
+  "owner_commit_share": 0.33,
+  "readme": "# MATCHPOINT\n\nDecision layer that decides what to recommend, when, on which channel, and whether to say nothing. Design: [docs/api_design.md](docs/api_design.md).\n\n> **Responsible AI use:** how we used AI while building MATCHPOINT, day by day, and the human decisions behind it: [Responsible_AI_Use.md](Responsible_AI_Use.md).\n\n## Layout\n\n```\napps/\n  api/   FastAPI backend (Python 3.12+, uv). Base path /api/v1\n    src/matchpoint/\n      adapters/    TransactionFeed, ProductCatalogue, CustomerProfile, ConsentStore, ChannelGateway\n      simulator/   simulated clock, synthetic customers, transaction generator\n      pipeline/    features, detector, matcher, restraint, governor, explainer, delivery\n      ledger/      append-only consent ledger and decision log\n      routers/     HTTP endpoints, one module per area (decisions, customers, sim, ...)\n  web/   Vite + React + TypeScript: phone view (/) and Zenith console (/console)\ndocs/    design docs\nrender.yaml   deploys both apps\n```\n\n## Prerequisites\n\nNode 24+, pnpm 10, Python 3.12+, [uv](https://docs.astral.sh/uv/).\n\n## Local development\n\n```sh\npnpm bootstrap  # installs JS and Python deps\npnpm dev        # API on :8000, web on :5173 (web proxies /api to the API)\n```\n\nRun one side only with `pnpm dev:api` or `pnpm dev:web`. API docs: http://localhost:8000/api/v1/docs\n\n```sh\npnpm test       # pytest + web typecheck\npnpm lint       # ruff\n```\n\n## Frontend\n\n| Route | What it is |\n|---|---|\n| `/` | Landing page |\n| `/signin`, `/signup` | Demo accounts (`POST /auth/*`). Sign-in page has one-click demo customers |\n| `/app` | Customer page: phone view (inbox, Why, Not now, Stop offers, privacy settings) plus a demo panel to run decisions, inject patterns and watch events for that customer |\n| `/console/*` | Bank console: metrics, silence feed, review queue, run/batch, policies, products, campaign requests, experiments, model, simulator, live events, audit. Role switcher sends `X-Role` |\n\nEach card shows the endpoint(s) it calls. The client contract lives in [apps/web/src/lib/types.ts](apps/web/src/lib/types.ts); for the implemented server contract see [section 4](docs/api_design.md) and for the live-mode gaps see [section 7](docs/api_design.md).\n\n**Mock vs live data.** The web app ships an in-browser mock backend ([apps/web/src/lib/mock.ts](apps/web/src/lib/mock.ts)) that follows the same contract, uses the API's seven demo customers and product catalogue, and runs a simplified pipeline. In **Live API** mode every call goes to the API first and falls back to the mock only when the API has no such route yet, so endpoints switch over by themselves as they land. With Technical details on, the console sidebar lists which endpoints were live and which were mocked. The pill in the header (shown with Technical details on) switches per browser; `VITE_API_MOCK=false` changes the default. Mock state is shared across tabs, so open the phone and the console side by side. `POST /sim/reset` in the console clears it.\n\n## Deploying\n\nBoth apps deploy to [Render](https://render.com) from this repo using [render.yaml](render.yaml):\n\n1. Push to GitHub.\n2. Render dashboard → **New → Blueprint** → pick the repo. It creates `matchpoint-api` (Docker) and `matchpoint-web` (static site).\n3. Set the two env vars it asks for:\n   - `matchpoint-api` → `CORS_ORIGINS` = the web URL (e.g. `https://matchpoint-web.onrender.com`)\n   - `matchpoint-web` → `VITE_API_URL` = the API URL (e.g. `https://matchpoint-api.onrender.com`), then redeploy the web service, since Vite bakes it in at build time.\n\nAfter that, pushes to `main` redeploy only the app whose files changed.\n\nNotes:\n- The free API instance sleeps after ~15 minutes idle and takes about a minute to wake. Hit `/api/v1/health` before a demo. In-memory simulator state is lost on sleep, so run `POST /sim/start` again.\n- The API is a plain Docker image ([apps/api/Dockerfile](apps/api/Dockerfile), honours `$PORT`), so it also runs on Railway, Fly.io or Cloud Run. The web app is a static `dist/` folder that Vercel or Netlify can serve. Those hosts need an SPA rewrite to `index.html`.\n",
+  "root_files": [
+    ".gitattributes",
+    ".github",
+    ".gitignore",
+    "README.md",
+    "Responsible_AI_Use.md",
+    "apps",
+    "docs",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "render.yaml"
+  ],
+  "signals": {
+    "tests": false,
+    "ci_folder": true,
+    "dockerfile": false,
+    "notebooks": false,
+    "deployed_link": true,
+    "license": false
+  },
+  "manifests": {
+    "package.json": "{\n  \"name\": \"matchpoint\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.27.0\",\n  \"scripts\": {\n    \"dev\": \"concurrently -n api,web -c blue,magenta \\\"pnpm dev:api\\\" \\\"pnpm dev:web\\\"\",\n    \"dev:api\": \"cd apps/api && uv run uvicorn matchpoint.main:app --reload --port 8000\",\n    \"dev:web\": \"pnpm --filter web dev\",\n    \"build:web\": \"pnpm --filter web build\",\n    \"test\": \"pnpm test:api && pnpm --filter web typecheck\",\n    \"test:api\": \"cd apps/api && uv run pytest\",\n    \"lint\": \"cd apps/api && uv run ruff check .\",\n    \"bootstrap\": \"pnpm install && cd apps/api && uv sync\"\n  },\n  \"devDependencies\": {\n    \"concurrently\": \"^9.2.1\"\n  }\n}\n"
+  },
+  "dependencies": [
+    "concurrently"
+  ],
+  "areas": {}
+}

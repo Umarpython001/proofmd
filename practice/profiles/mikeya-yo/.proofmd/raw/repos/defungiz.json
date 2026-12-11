@@ -1,0 +1,99 @@
+{
+  "name": "defungiz",
+  "url": "https://github.com/MikeyA-yo/defungiz",
+  "description": "defungiz frontend v0",
+  "homepage": "https://defungiz-flax.vercel.app",
+  "topics": [],
+  "stars": 0,
+  "forks": 0,
+  "created_at": "2026-09-30T21:49:46Z",
+  "pushed_at": "2026-09-30T21:52:06Z",
+  "primary_language": "TypeScript",
+  "fork": false,
+  "coursework_hint": false,
+  "languages": {
+    "TypeScript": 323079,
+    "CSS": 1202,
+    "JavaScript": 591,
+    "HTML": 538
+  },
+  "contributors": [
+    {
+      "login": "MikeyA-yo",
+      "commits": 1
+    }
+  ],
+  "owner_commits": 1,
+  "total_commits": 1,
+  "owner_commit_share": 1.0,
+  "readme": "# Defungiz NFT Marketplace & Launchpad (0G Network)\n\n![Defungiz Logo](./public/d.jpg)\n\n**Defungiz** is a next-generation decentralized NFT marketplace and launchpad native to the **0G Network** (Chain ID: `16600`). Built specifically for high-throughput AI-native Web3, Defungiz features first-class support for both standard **ERC-721** digital collectibles and **ERC-7857** Intelligent NFTs (**iNFTs**), complete with on-chain agent metadata and verifiable AI runtime execution.\n\n---\n\n## 🌟 Key Features\n\n- **Decentralized Marketplace**:\n  - Browse, filter, sort, and search trending collections and listed NFTs.\n  - Non-custodial trading: atomic buy, list with configurable durations, and delist flows.\n  - Transparent fee breakdowns (marketplace fee + estimated network gas).\n- **Intelligent NFTs (ERC-7857 iNFTs)**:\n  - Dedicated iNFT detail panel displaying encrypted metadata URIs and ZK model hash verification.\n  - Interactive Agent Runtime terminal preview simulating autonomous agent reasoning.\n- **Creator Launchpad & Drop Portal**:\n  - 4-step launchpad wizard (Standard selection, Identity & Branding, Drop Config, and On-Chain Review).\n  - Public drop page (`/drop/:slug`) with real-time supply progress, wallet mint limit guards, and whitelist validation.\n  - In-browser lazy minting for instant collection additions.\n- **Portfolio & Inventory Management**:\n  - Track wallet balances (0G native token), owned digital assets, active listings, and personal activity log.\n  - One-click \"Load Demo Catalog\" toggle in mock mode to populate high-fidelity test assets instantly.\n- **Resilient Zero-Dependency Architecture**:\n  - Operates in **Mock Mode** by default when contract addresses and indexer APIs are not configured.\n  - Full end-to-end simulation of all reads, listings, purchases, mints, and transactions in memory.\n  - Smoothly transitions to live 0G RPC and contract calls once environment variables are set.\n\n---\n\n## 🛠️ Technology Stack\n\n- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)\n- **Routing**: [TanStack Router](https://tanstack.com/router) (file-based routing with full type safety)\n- **Data Fetching & Caching**: [TanStack Query v5](https://tanstack.com/query)\n- **State Management**: [Zustand](https://github.com/pmndrs/zustand) (with `sessionStorage` draft persistence)\n- **Web3 & Wallet**: [Wagmi v2](https://wagmi.sh/), [Viem v2](https://viem.sh/), [@tanstack/react-query](https://tanstack.com/query)\n- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) (Cyberpunk / dark-mode palette with electric lime `#a3e635` accents)\n- **Icons**: [Lucide React](https://lucide.dev/)\n- **Notifications**: [Sonner](https://sonner.emilkowal.ski/)\n- **Testing**: [Vitest](https://vitest.dev/) with `@testing-library/react` and happy-dom\n\n---\n\n## 🚀 Getting Started\n\n### Prerequisites\n\n- [Node.js](https://nodejs.org/) (v18 or higher recommended)\n- [npm](https://www.npmjs.com/) or [pnpm](https://pnpm.io/)\n\n### Installation\n\nClone the repository and install dependencies:\n\n```bash\ngit clone https://github.com/defungiz/defungiz-frontend.git\ncd defungiz-frontend\nnpm install\n```\n\n### Development Server\n\nStart the local Vite development server:\n\n```bash\nnpm run dev\n```\n\nThe application will be accessible at: `http://localhost:5173`.\n\n---\n\n## ⚙️ Environment Variables\n\nCreate a `.env` file in the root directory (or copy from `.env.example`):\n\n```env\n# ─── 0G Network RPC ─────────────────────────────────────────────────────────\nVITE_OG_RPC_URL=https://evmrpc.0g.ai\n\n# ─── Smart Contract Addresses (0G Mainnet) ──────────────────────────────────\n# Leave blank to run the app in Mock Mode with full simulation.\nVITE_MARKETPLACE_ADDRESS=\nVITE_LAUNCHPAD_ADDRESS=\n\n# ─── Indexer & Backend API ─────────────────────────────────────────────────\n# Leave blank to use MockIndexerAdapter.\nVITE_INDEXER_URL=\n```\n\n### Mock Mode vs. Live Contract Mode\n\n| Environment Variable | If Left Empty (Default) | If Set |\n| :--- | :--- | :--- |\n| `VITE_MARKETPLACE_ADDRESS` | Uses `MockMarketplaceAdapter` (in-memory listings, buy/sell, delist) | Uses `WagmiMarketplaceAdapter` (live contract calls) |\n| `VITE_LAUNCHPAD_ADDRESS` | Uses `MockLaunchpadAdapter` (in-memory drops, mock deployments) | Uses `WagmiLaunchpadAdapter` (live drop contract calls) |\n| `VITE_INDEXER_URL` | Uses `MockIndexerAdapter` (seed catalog with high-fidelity items) | Uses `RestIndexerAdapter` (queries live indexing service) |\n\n---\n\n## 🔌 How to Plug in Real Contracts and Backend\n\nOnce the Defungiz smart contracts are deployed to 0G Network and the backend indexer service is running:\n\n1. **Deploy Contracts**:\n   - Deploy `Marketplace.sol` to 0G Network.\n   - Deploy `Launchpad.sol` to 0G Network.\n2. **Update `.env`**:\n   ```env\n   VITE_MARKETPLACE_ADDRESS=0xYourDeployedMarketplaceAddress\n   VITE_LAUNCHPAD_ADDRESS=0xYourDeployedLaunchpadAddress\n   VITE_INDEXER_URL=https://api.defungiz.io\n   ```\n3. **Verify ABIs**:\n   - The contract ABIs are located in [`src/abi/marketplace.ts`](src/abi/marketplace.ts) and [`src/abi/launchpad.ts`](src/abi/launchpad.ts).\n   - If contract method signatures changed, update the ABIs and the corresponding Wagmi adapters in `src/adapters/wagmi/`.\n4. **Restart Vite Server**:\n   ```bash\n   npm run build\n   npm run dev\n   ```\n\nThe application will automatically detect that contract addresses and indexer URLs are configured, dismissing the mock mode banner and executing real transactions via connected Web3 wallets (e.g. MetaMask, Rabby, Coinbase Wallet).\n\n---\n\n## 📜 Available Scripts\n\n- **`npm run dev`**: Starts Vite development server with HMR.\n- **`npm run build`**: Runs `tsc -b` and generates the production build in `dist/`.\n- **`npm run preview`**: Previews the production build locally.\n- **`npm run typecheck`**: Runs TypeScript type checking (`tsc --noEmit`) without emitting files.\n- **`npm test`**: Runs unit test suites via Vitest (`vitest run --pool=threads`).\n\n---\n\n## 📁 Project Architecture\n\n```\ndefungiz-frontend/\n├── public/\n│   ├── d.jpg                     # Brand logo and favicon\n│   └── ...\n├── src/\n│   ├── abi/                      # Marketplace, Launchpad, ERC721, ERC7857 ABIs\n│   ├── adapters/                 # Adapter design pattern:\n│   │   ├── indexer.ts            # Indexer adapter interface\n│   │   ├── marketplace.ts        # Marketplace adapter interface\n│   │   ├── launchpad.ts          # Launchpad adapter interface\n│   │   ├── nft.ts                # ERC-721 NFT adapter interface\n│   │   ├── inft.ts               # ERC-7857 iNFT adapter interface\n│   │   ├── mock/                 # Mock implementations with seeded catalog\n│   │   ├── wagmi/                # Real on-chain Viem/Wagmi implementations\n│   │   └── rest/                 # Real REST indexer implementation\n│   ├── app/                      # Root layout, Header, Footer, Providers\n│   ├── components/               # Design system UI components (Button, Modal, Card, Badge, etc.)\n│   ├── config/                   # Chain configuration (0G Network) and app config\n│   ├── features/                 # Domain-driven feature modules:\n│   │   ├── inft/                 # ERC-7857 Intelligent NFT panel & Agent runtime\n│   │   ├── inventory/            # Profile inventory & lazy minting modal\n│   │   ├── launchpad/            # 4-step drop creation wizard & store\n│   │   ├── marketplace/          # BuyModal, ListModal, DelistModal, hooks\n│   │   └── wallet/               # Wallet connect, balance, network guards\n│   ├── routes/                   # File-based routes (TanStack Router)\n│   │   ├── index.tsx             # Discover page (Hero, metrics, spotlights)\n│   │   ├── explore.tsx           # Marketplace token exploration & filtering\n│   │   ├── collections.tsx       # Collections directory\n│   │   ├── collection.$address.tsx # Collection detail\n│   │   ├── item.$address.$tokenId.tsx # NFT detail page\n│   │   ├── launch.tsx            # Creator launchpad hub\n│   │   ├── launch.create.tsx     # Launchpad wizard\n│   │   ├── drop.$slug.tsx        # Public drop & mint page\n│   │   ├── me.tsx                # Connected user profile & inventory\n│   │   ├── profile.$address.tsx  # Public profile view\n│   │   └── activity.tsx          # Global marketplace activity stream\n│   └── types/                    # Domain TypeScript definitions\n└── tasks.md                      # Feature specification & implementation roadmap\n```\n\n---\n\n## 🛡️ License\n\nMIT License. Built with ❤️ for the 0G Network ecosystem.\n",
+  "root_files": [
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "eslint.config.js",
+    "index.html",
+    "package-lock.json",
+    "package.json",
+    "public",
+    "src",
+    "tasks.md",
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "vite.config.ts",
+    "vitest.config.ts"
+  ],
+  "signals": {
+    "tests": false,
+    "ci_folder": false,
+    "dockerfile": false,
+    "notebooks": false,
+    "deployed_link": true,
+    "license": false
+  },
+  "manifests": {
+    "package.json": "{\n  \"name\": \"defungiz-frontend\",\n  \"private\": true,\n  \"version\": \"0.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc -b && vite build\",\n    \"lint\": \"eslint .\",\n    \"preview\": \"vite preview\",\n    \"test\": \"vitest\",\n    \"test:run\": \"vitest run\",\n    \"typecheck\": \"tsc --noEmit\"\n  },\n  \"dependencies\": {\n    \"@tanstack/react-query\": \"^5.104.0\",\n    \"@tanstack/react-router\": \"^1.170.40\",\n    \"clsx\": \"^2.1.1\",\n    \"lucide-react\": \"^1.49.0\",\n    \"react\": \"^19.2.8\",\n    \"react-dom\": \"^19.2.8\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"viem\": \"^2.57.1\",\n    \"wagmi\": \"^3.7.7\",\n    \"zod\": \"^4.6.5\",\n    \"zustand\": \"^5.0.15\"\n  },\n  \"devDependencies\": {\n    \"@eslint/js\": \"^10.0.1\",\n    \"@tailwindcss/vite\": \"^4.3.3\",\n    \"@tanstack/router-plugin\": \"^1.168.41\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@types/node\": \"^24.13.3\",\n    \"@types/react\": \"^19.2.18\",\n    \"@types/react-dom\": \"^19.2.7\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"eslint\": \"^10.10.0\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"eslint-plugin-react-refresh\": \"^0.5.6\",\n    \"fast-check\": \"^4.10.2\",\n    \"globals\": \"^17.12.0\",\n    \"jsdom\": \"^30.1.1\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"typescript\": \"~6.0.2\",\n    \"typescript-eslint\": \"^8.69.0\",\n    \"vite\": \"^8.3.0\",\n    \"vitest\": \"^5.0.2\"\n  }\n}\n"
+  },
+  "dependencies": [
+    "@eslint/js",
+    "@tailwindcss/vite",
+    "@tanstack/react-query",
+    "@tanstack/react-router",
+    "@tanstack/router-plugin",
+    "@testing-library/jest-dom",
+    "@testing-library/react",
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "@vitejs/plugin-react",
+    "clsx",
+    "eslint",
+    "eslint-plugin-react-hooks",
+    "eslint-plugin-react-refresh",
+    "fast-check",
+    "globals",
+    "jsdom",
+    "lucide-react",
+    "react",
+    "react-dom",
+    "sonner",
+    "tailwind-merge",
+    "tailwindcss",
+    "typescript",
+    "typescript-eslint",
+    "viem",
+    "vite",
+    "vitest",
+    "wagmi",
+    "zod",
+    "zustand"
+  ],
+  "areas": {
+    "frontend": [
+      "react",
+      "tailwindcss",
+      "vite"
+    ]
+  }
+}

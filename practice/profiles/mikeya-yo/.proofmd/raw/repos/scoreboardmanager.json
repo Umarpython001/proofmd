@@ -1,0 +1,87 @@
+{
+  "name": "scoreboardmanager",
+  "url": "https://github.com/MikeyA-yo/scoreboardmanager",
+  "description": "Scoreboard manager",
+  "homepage": "https://scoreboardmanager.vercel.app",
+  "topics": [],
+  "stars": 3,
+  "forks": 0,
+  "created_at": "2025-08-10T12:53:49Z",
+  "pushed_at": "2026-08-24T11:15:28Z",
+  "primary_language": "TypeScript",
+  "fork": false,
+  "coursework_hint": false,
+  "languages": {
+    "TypeScript": 71169,
+    "CSS": 6700,
+    "JavaScript": 81
+  },
+  "contributors": [
+    {
+      "login": "MikeyA-yo",
+      "commits": 17
+    },
+    {
+      "login": "vercel[bot]",
+      "commits": 1
+    }
+  ],
+  "owner_commits": 17,
+  "total_commits": 18,
+  "owner_commit_share": 0.94,
+  "readme": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).\n\n## Getting Started\n\nFirst, run the development server:\n\n```bash\nnpm run dev\n# or\nyarn dev\n# or\npnpm dev\n# or\nbun dev\n```\n\nOpen [http://localhost:3000](http://localhost:3000) with your browser to see the result.\n\nYou can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.\n\nThis project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.\n\n## Learn More\n\nTo learn more about Next.js, take a look at the following resources:\n\n- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.\n- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.\n\nYou can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!\n\n## Deploy on Vercel\n\nThe easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.\n\nCheck out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.\n",
+  "root_files": [
+    ".gitignore",
+    "README.md",
+    "README_APP.md",
+    "app",
+    "components",
+    "lib",
+    "next.config.ts",
+    "package-lock.json",
+    "package.json",
+    "postcss.config.mjs",
+    "public",
+    "tsconfig.json",
+    "types"
+  ],
+  "signals": {
+    "tests": false,
+    "ci_folder": false,
+    "dockerfile": false,
+    "notebooks": false,
+    "deployed_link": true,
+    "license": false
+  },
+  "manifests": {
+    "package.json": "{\n  \"name\": \"scoreboard\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev --turbopack\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"next lint\"\n  },\n  \"dependencies\": {\n    \"bcryptjs\": \"^2.4.3\",\n    \"better-auth\": \"^1.3.4\",\n    \"jspdf\": \"^4.2.1\",\n    \"jspdf-autotable\": \"^5.0.8\",\n    \"lucide-react\": \"^0.539.0\",\n    \"mongodb\": \"^6.18.0\",\n    \"motion\": \"^12.23.12\",\n    \"next\": \"15.4.10\",\n    \"pptxgenjs\": \"^4.0.1\",\n    \"react\": \"19.1.0\",\n    \"react-dom\": \"19.1.0\",\n    \"react-icons\": \"^5.5.0\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/postcss\": \"^4\",\n    \"@types/bcryptjs\": \"^2.4.6\",\n    \"@types/node\": \"^20\",\n    \"@types/react\": \"^19\",\n    \"@types/react-dom\": \"^19\",\n    \"tailwindcss\": \"^4\",\n    \"typescript\": \"^5\"\n  }\n}\n"
+  },
+  "dependencies": [
+    "@tailwindcss/postcss",
+    "@types/bcryptjs",
+    "@types/node",
+    "@types/react",
+    "@types/react-dom",
+    "bcryptjs",
+    "better-auth",
+    "jspdf",
+    "jspdf-autotable",
+    "lucide-react",
+    "mongodb",
+    "motion",
+    "next",
+    "pptxgenjs",
+    "react",
+    "react-dom",
+    "react-icons",
+    "tailwindcss",
+    "typescript"
+  ],
+  "areas": {
+    "frontend": [
+      "next",
+      "react",
+      "tailwindcss"
+    ]
+  }
+}
