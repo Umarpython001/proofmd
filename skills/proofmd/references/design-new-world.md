@@ -40,44 +40,64 @@ Guards:
 
 For each of the seven, write a complete direction: the world (palette, type, image style) joined to a concrete first viewport (exactly what the header shows, what text sits under it, what the visitor reads first). A world with no first viewport is a mood, not a direction.
 
-## 4. Roll
+## 4. Pick the skeletons that fit
 
-Run `python <skill folder>/scripts/roll.py --scope direction --count 7`. It prints one assigned index. Build that direction; do not substitute your favourite. Your top-ranked direction is the one every run converges on, which is why the dice choose.
+Load `references/skeletons.md`. Following its section 1, list the skeleton IDs that fit this owner's mode and evidence volume. Judge fit by the ledger only, not by which of your seven directions you like: a skeleton is dropped because the ledger can't fill it, never because it clashes with one direction.
 
-If `references/worlds.md` exists, the script also deals two challenger worlds from it. For each challenger:
+If fewer than three fit, roll directions alone: `python <skill folder>/scripts/roll.py --scope direction --count 7`. It prints one assigned index, and you derive the arrangement from that direction as before.
+
+## 5. Roll combos
+
+Run:
+
+```
+python <skill folder>/scripts/roll.py --scope combo --directions 7 --skeletons <IDs that fit>
+```
+
+It deals seven combos: each of your seven directions once, in random order, each paired with a skeleton. Skeletons are each used once before any repeats, and a spare is dealt when one is left over. Build all seven as dealt; do not substitute your favourite direction or skeleton. Your top-ranked pairing is the one every run converges on, which is why the dice choose.
+
+For each combo, paint the skeleton with the direction: the direction sets the palette, type, image style and signature; the skeleton sets which modules appear, in what order and in what form. Where they pull apart, the direction adapts the module's form (a card row becomes a strip of tickets, a table becomes a ledger page); the order of modules stays.
+
+Use the spare skeleton only when a pair truly can't be built on GitHub (for example a text-only skeleton under a direction whose whole idea is one large picture). Say in one line why, then swap that combo's skeleton for the spare. If there is no spare, swap skeletons between two combos so both can be built. Never swap because another pairing looks better.
+
+Draft skeletons are marked `[Draft]` in the output. Tell the owner they haven't been built and checked on GitHub yet.
+
+If `references/worlds.md` exists, the script also deals two challenger worlds from it. Judge each against combo 1's direction, on combo 1's skeleton:
 
 1. **Fuse it.** Rewrite it as a direction for this owner: the challenger supplies the look and its rules, the evidence supplies every fact.
-2. **Judge it** against the assigned direction on exactly two questions: would this visitor recognise and respond to it, and does it make the owner's work clearer?
-3. **Give a verdict:** *wins* (better on both: it becomes the lead), *competitive* (better on one: it stays as a full alternate), or *declined* (worse on both).
-4. **Take one discipline from each declined challenger.** Name the one rule of its system the assigned direction lacks (committing to one colour across the whole header, using real density, a strict grid) and add it to the assigned direction as a named line: "From <challenger>: <rule>". Take the discipline, never the clothes: a specific shape, motif, font or border style is clothes.
+2. **Judge it** against combo 1's direction on exactly two questions: would this visitor recognise and respond to it, and does it make the owner's work clearer?
+3. **Give a verdict:** *wins* or *competitive* (better on both, or on one: it becomes an extra combo, 8 or 9, on combo 1's skeleton), or *declined* (worse on both).
+4. **Take one discipline from each declined challenger.** Name the one rule of its system combo 1's direction lacks (committing to one colour across the whole header, using real density, a strict grid) and add it as a named line: "From <challenger>: <rule>". Take the discipline, never the clothes: a specific shape, motif, font or border style is clothes.
 
-Skip the roll only when the owner has already described the whole direction in words you can quote: both the world and what the header shows. Record their words in the contract. Anything less (a colour, a vibe, a reference README) rolls.
+Skip the roll only when the owner has already described the whole direction in words you can quote: both the world and what the header shows. Record their words in the contract. Anything less (a colour, a vibe, a reference README) rolls. If they named a skeleton too, use it; otherwise roll combos with their direction fixed as every combo's direction.
 
-A README the owner points to as inspiration sets the quality bar, not the world. Match its level of finish and commitment; never its layout, shapes or motifs.
+A README the owner points to as inspiration sets the quality bar, not the world. Match its level of finish and commitment; never its layout, shapes or motifs. If they like its structure, extract its skeleton (`skeletons.md` section 5) and add it to the roll's skeleton list.
 
-## 5. Present
+## 6. Present
 
-Show the choice in one structured question:
+Show the options in a numbered table in your message, then ask the owner to reply with a number. The structured question tool holds only four options, so don't squeeze seven into it. The options:
 
-- **The assigned direction** first, fully committed, with any discipline taken from declined challengers as named lines.
-- **Winning or competitive challengers** as full alternates.
-- **ProofMD's pick:** your own top-ranked direction, if the roll did not land on it, with an honest risk line naming how familiar it is. One pick, never a ranked list.
+- **The seven dealt combos**, in dealt order, each fully committed, with any discipline taken from declined challengers as named lines.
+- **Winning or competitive challengers**, as extra combos.
+- **ProofMD's pick:** your own top-ranked direction with the skeleton you think suits it best, if the roll did not deal that pairing, with an honest risk line naming how familiar it is. One pick, never a ranked list.
 - **The standard option:** a clean, conventional profile README done well. Always present, never recommended.
 
 Each option has the same anatomy:
 
 - world (palette, type, signature);
+- skeleton: its name, its source profile, and its modules in order, *with this owner's real content named* ("Featured projects: Sovra, StakeSync, BlockRouter");
 - first viewport;
-- visitor path: section order and where the visitor goes next;
-- honest risk.
+- honest risk, for the direction and for the skeleton.
 
-For each full option, write a first-viewport preview to `.proofmd/previews/direction-<n>.svg` (light version is enough) and give the paths, so the owner judges pictures, not adjectives.
+For each full option, write a preview to `.proofmd/previews/combo-<n>.svg` (light version is enough), so the owner judges pictures, not adjectives. The preview shows the first viewport at full size, then the rest of the skeleton below it as a rough, scaled-down page: each module as a labelled block in the direction's colours, at its real relative height. Also write `.proofmd/previews/index.html` showing every preview side by side with its number and name, and give the owner that one path.
 
-Offer re-roll with an optional one-line steer: *plain* (a fresh hand), *safer* (more conventional candidates plus the standard option), *bolder* (only unexpected worlds). Re-rolling eliminates every direction already shown. After two re-rolls in a row, ask what is missing instead of rolling again.
+Let the owner mix: the direction of one combo with the skeleton of another is a valid pick. Then ask whether to drop, add or swap any module (`skeletons.md` section 1, step 5).
+
+Offer re-roll with an optional one-line steer: *plain* (a fresh hand), *safer* (more conventional candidates plus the standard option), *bolder* (only unexpected worlds), *keep the looks* (same directions, new skeletons) or *keep the layouts* (same skeletons, new directions). Re-rolling eliminates every direction and skeleton already shown, except the half the owner asked to keep. After two re-rolls in a row, ask what is missing instead of rolling again.
 
 If the owner picks the standard option, build it at full quality with no smuggled quirks.
 
-## 6. Write the direction contract
+## 7. Write the direction contract
 
 Before any SVG or Markdown, write this to `.proofmd/design.md` under `## Direction contract`, about 150 words:
 
@@ -85,7 +105,8 @@ Before any SVG or Markdown, write this to `.proofmd/design.md` under `## Directi
 - **OWN-WORLD:** palette (light and dark), type voice, image style, signature element. Specific enough to recognise with all the text removed.
 - **STORY:** what the visitor understands, believes, and does next.
 - **FIRST VIEWPORT:** exactly what shows before scrolling, and at what size.
-- **SECTIONS:** order and the job of each.
+- **SKELETON:** its ID and name, or "derived" if no skeleton was rolled.
+- **SECTIONS:** each module in order, with its form, its job and its source in the ledger.
 - **GITHUB:** the techniques used, each confirmed in `github-rendering.md`.
 
 If any line reads like a mood ("clean and modern", "playful energy"), the direction is not decided. Go back.
