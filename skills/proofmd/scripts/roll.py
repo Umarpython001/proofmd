@@ -2,6 +2,7 @@
 
 Usage:
     python <skill folder>/scripts/roll.py --scope combo --directions 7 --skeletons K1,K2,K4,K5,K9
+    python <skill folder>/scripts/roll.py --scope combo --directions 7 --mode persuade --drop K3,K5
     python <skill folder>/scripts/roll.py --scope direction --count 7
     python <skill folder>/scripts/roll.py --scope structure --count 6
 
@@ -40,12 +41,14 @@ def load_skeletons():
         sys.exit(f"Missing {SKELETONS_FILE}.")
     text = SKELETONS_FILE.read_text(encoding="utf-8")
     skeletons = {}
-    for block in re.split(r"^### ", text, flags=re.MULTILINE)[1:]:
+    for block in re.split(r"^### (?=K\d+\.)", text, flags=re.MULTILINE)[1:]:  # sketches contain ### lines too
         head = re.match(r"(K\d+)\.\s*(.+)", block)
         if not head:
             continue
         status = re.search(r"\*\*Status:\*\*\s*(\w+)", block)
-        skeletons[head.group(1)] = (head.group(2).strip(), status.group(1) if status else "Draft")
+        fits = re.search(r"\*\*Fits:\*\*\s*(.+)", block)
+        skeletons[head.group(1)] = (head.group(2).strip(), status.group(1) if status else "Draft",
+                                    fits.group(1).lower() if fits else "")
     return skeletons
 
 
@@ -86,6 +89,15 @@ def roll_combo(args, rng):
         pool = list(dict.fromkeys(wanted))
     else:
         pool = list(library)
+        if args.mode:
+            def fits(line):  # the modes are the first sentence of the Fits line: "Persuade, Read. Medium..."
+                modes = line.split(".")[0]
+                return "all modes" in modes or re.search(rf"\b{args.mode}\b", modes) is not None
+            pool = [k for k in pool if fits(library[k][2])]
+        drop = [s.strip().upper() for s in (args.drop or "").split(",") if s.strip()]
+        pool = [k for k in pool if k not in drop]
+        print(f"Skeletons that fit mode '{args.mode or 'any'}'"
+              + (f", minus {', '.join(drop)} (evidence too thin)" if drop else "") + f": {', '.join(pool)}")
 
     if len(pool) < min_skeletons:
         sys.exit(f"List at least {min_skeletons} skeletons before rolling.")
@@ -95,7 +107,7 @@ def roll_combo(args, rng):
     unused = [s for s in pool if s not in skeletons]
 
     for n, (d, s) in enumerate(zip(directions, skeletons), start=1):
-        name, status = library[s]
+        name, status = library[s][:2]
         note = " [Draft]" if status != "Approved" else ""
         print(f"COMBO {n}: direction {d} + {s} {name}{note}")
     if unused:
@@ -115,6 +127,9 @@ def main():
     parser.add_argument("--count", type=int, help="direction/structure: how many candidates you listed")
     parser.add_argument("--directions", type=int, help="combo: how many directions you listed")
     parser.add_argument("--skeletons", help="combo: skeleton IDs that fit this owner, e.g. K1,K2,K4")
+    parser.add_argument("--mode", choices=["persuade", "read", "experience"],
+                        help="combo: keep only skeletons whose Fits line names this mode")
+    parser.add_argument("--drop", help="combo: skeleton IDs the ledger can't fill, e.g. K3,K5")
     parser.add_argument("--combos", type=int, default=7, help="combo: how many combos to deal (default 7)")
     args = parser.parse_args()
 
