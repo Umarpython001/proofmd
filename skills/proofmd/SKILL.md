@@ -62,7 +62,7 @@ Load `references/design-flow.md` and follow it. It decides whether this is a new
 - `references/design-new-world.md` for a new or replacement look;
 - `references/design-update.md` to keep an established look and change the structure.
 
-Both end with the owner choosing a direction and a direction contract written to `.proofmd/design.md`.
+A new look is chosen from seven combos, each pairing a visual direction with a README skeleton (`references/skeletons.md`). An upgrade keeps the look and rolls only the structure. Both end with the owner's pick and a direction contract written to `.proofmd/design.md`.
 
 ### 6. Build
 
