@@ -6,7 +6,7 @@ This file is also ProofMD's record of what GitHub really does. When a test settl
 
 ## Status labels
 
-- **Works:** tested on github.com. The test ID points to the render lab (section 8).
+- **Works:** tested on github.com. The test ID points to the record in section 8.
 - **Documented:** GitHub's docs say it works, but we haven't tested it ourselves. Use it.
 - **Unverified:** not tested. Don't make a direction depend on it. If one would, tell the owner and plan a fallback.
 - **Broken:** stripped, blocked or never runs. Never use.
@@ -73,8 +73,8 @@ A README SVG is shown through `<img>`, and browsers treat an SVG loaded that way
 | CSS `@keyframes` animation | Works (T2) | |
 | SMIL `<animate>` | Works (T3) | |
 | `@media (prefers-reduced-motion)` inside the SVG | Unverified | Use it anyway. It costs nothing if it's ignored. |
-| Font embedded as base64 `@font-face` | Works (T16) | Subset it to the letters used. Use openly licensed fonts and credit them in a comment. Firefox and Safari untested. |
-| Text converted to paths | Works (T17) | Needs no font support at all. Best for names and headings. Can't be edited by simple text replacement. |
+| Font embedded as base64 `@font-face` | Works (T16) | Use the bundled fonts via `scripts/fonts.py` (already cut to Latin). Credit them in a comment. Firefox and Safari untested. |
+| Text converted to paths | Works (T17) | Needs no font support at all. Best for names and headings: `Font.path()` in `scripts/fonts.py`. Can't be edited by simple text replacement. |
 | System fonts (`font-family="Georgia, serif"`) | Works (T4) | Look different on each device. Fine for small text and live numbers. |
 | Fonts loaded by `@import` or URL (such as Google Fonts) | Broken (T4) | A fallback font shows silently. |
 | Images or files referenced from outside the SVG | Broken | Embed them as `data:` URIs or draw them. |
@@ -85,7 +85,7 @@ A README SVG is shown through `<img>`, and browsers treat an SVG loaded that way
 
 GitHub serves committed SVGs with `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`. Embedded fonts still worked under that header in Chrome and Edge.
 
-There's no documented size limit for SVGs. Subset fonts keep each file small: in the practice runs, a header with two subset fonts came to 20–35 KB.
+There's no documented size limit for SVGs. Each embedded bundled font adds about 20–45 KB; headings drawn as outlines add only a few KB.
 
 ## 5. Light and dark
 
@@ -105,7 +105,7 @@ There's no documented size limit for SVGs. Subset fonts keep each file small: in
 ## 6. Width and phones
 
 - Give every SVG a `viewBox`, and set its display size on the `<img>` (`width="100%"`), so it scales with the column.
-- The README column on desktop is roughly 830–850 px wide. This is unverified: measure it in the render lab. On a phone it's about 350–380 px.
+- The README column on desktop is roughly 830–850 px wide (not yet measured exactly). On a phone it's about 350–380 px.
 - **Text in an SVG shrinks with the image.** A 960-wide SVG shown on a 375 px phone is drawn at about 0.39 scale. To stay at least 12 px tall on a phone, text in a 960-wide viewBox needs to be about **30 units or more**. Scale that to other widths: minimum size ≈ 12 × viewBox width ÷ 375.
 - Anything people need to read or copy (name, role, project names, links) also goes in real Markdown. Screen readers only get the image's alt text.
 - Tables always show borders and squeeze badly on phones. For columns, use side-by-side images or draw the columns inside one SVG.
@@ -115,7 +115,7 @@ There's no documented size limit for SVGs. Subset fonts keep each file small: in
 ProofMD designs and commits its own visuals, but hosted services are allowed for what it can't reasonably make itself.
 
 - **shields.io badges** are the default for the contact and socials row (see `design-flow.md` section 6). Wrap every badge in a link: the shields `link` parameter does nothing in a README.
-- **Hosted widgets the owner asks for**, such as live stats, a contribution graph or a recent-activity feed. Use one only when the owner wants it, not as decoration, because the refuse list in `craft-floor.md` still applies.
+- **Hosted widgets the owner confirms**, such as live stats or a recent-activity feed. `design-flow.md` step 3 always offers the activity charts (contribution snake first); add only the ones the owner says yes to.
 
 How hosted images behave:
 
@@ -123,20 +123,57 @@ How hosted images behave:
 - They don't switch with the theme unless the service makes separate light and dark URLs. If it does, put them in a `<picture>` pair. If not, check the image reads on both backgrounds.
 - They break when their server does. The public github-readme-stats server returned HTTP 503 `DEPLOYMENT_PAUSED` on 2026-12-02, and its repo says it's no longer maintained. Its successor is github-stats-extended, and capsule-render calls itself "best-effort". Prefer maintained services, or a version the owner hosts themselves.
 - Give each one alt text that still makes sense if the image fails, and tell the owner which images depend on someone else's server.
+### Widget hosts
+
+Use these instead of researching hosts on each run. Checked 2026-12-11; `collect.py` and `check.py` flag the dead ones.
+
+| Widget | Host and URL | Colour params | Status |
+| --- | --- | --- | --- |
+| Stats card | `https://github-stats-extended.vercel.app/api?username=<user>&show_icons=true` | `bg_color`, `title_color`, `text_color`, `icon_color`, `border_color` (hex, no `#`), `hide_border=true` | Maintained successor of github-readme-stats; returns an image with these params (check.py --online, 2026-12-11) |
+| Top languages | `https://github-stats-extended.vercel.app/api/top-langs/?username=<user>&layout=compact` | same as above | as above |
+| Streak | `https://streak-stats.demolab.com/?user=<user>` | `background`, `border`, `stroke`, `ring`, `fire`, `currStreakNum`, `sideNums`, `currStreakLabel`, `sideLabels`, `dates`, `hide_border=true` | Maintained (DenverCoder1); returns an image with these params (2026-12-11) |
+| Profile views | `https://komarev.com/ghpvc/?username=<user>&label=Profile%20views&color=<hex>&style=flat-square` | `color`, `style` | Works |
+| Contribution snake | The owner's own `output` branch, made by the workflow below | in the workflow | Works once the workflow has run |
+| ~~github-readme-stats.vercel.app~~ | | | **Dead:** paused, HTTP 503 |
+| ~~github-readme-streak-stats.herokuapp.com~~ | | | **Dead:** Heroku free apps are gone |
+
+Give each a light and dark URL in a `<picture>` pair, with the palette's colours.
+
+**The snake** draws the owner's contribution graph. It must come from *their* repo. A README that loads `raw.githubusercontent.com/<someone-else>/...snake.svg` shows someone else's graph. Commit this as `.github/workflows/snake.yml` in the `<user>/<user>` repo:
+
+```yaml
+name: snake
+on:
+  schedule: [{cron: "0 0 * * *"}]
+  workflow_dispatch:
+  push: {branches: [main]}
+permissions:
+  contents: write          # needed to push the output branch
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}   # never ${{ username }}: that's an invalid expression and the workflow never starts
+          outputs: |
+            dist/github-snake.svg?color_snake=<ink>&color_dots=<empty>,<l1>,<l2>,<l3>,<l4>
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=<ink-dark>&color_dots=<empty-dark>,<d1>,<d2>,<d3>,<d4>
+      - uses: crazy-max/ghaction-github-pages@v4
+        with: {target_branch: output, build_dir: dist}
+        env: {GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+```
+
+Then show `https://raw.githubusercontent.com/<user>/<user>/output/github-snake.svg` (and `-dark`) in a `<picture>` pair. `color_dots` takes five colours, from empty to busiest. The image is broken until the workflow has run once: tell the owner to push to the default branch, then check the Actions tab (or run it by hand with *Run workflow*). If the owner's repo already has a snake workflow, replace it: `collect.py` reports whether its recent runs failed and why.
+
+**Camo caches the broken image.** If anyone views the README (a branch preview, the profile) before the workflow has made the files, GitHub's image proxy can keep serving the failure after the files exist. Avoid it: tell the owner to merge first and look after the workflow run is green. Fix it: add or bump a query string on both snake URLs (`github-snake.svg?v=2`), which makes GitHub fetch them again. Check the real files first with `https://raw.githubusercontent.com/<user>/<user>/output/github-snake.svg`: if that loads, the problem is the cache.
+
 - **Live numbers** need a scheduled GitHub Action in the owner's repo that rewrites values in the committed SVGs. Give every live value a stable `id` (`<text id="stat-public-repos">`), use a system font for it, and leave room for the number to grow. Schedules run at most every 5 minutes, can be delayed, and stop after 60 days without repo activity in public repos.
 
-## 8. Render lab
+## 8. Test record
 
-The lab is `tests/rendering-lab/will-it-render.md` in this repo, with its SVGs in `tests/rendering-lab/assets/`. It renders the same way as a profile README.
-
-To test a technique:
-
-1. Add a section to `will-it-render.md` with a test ID, the technique, and what should appear if it works.
-2. Push, then open the file on GitHub in: desktop light, desktop dark, a phone browser, and the GitHub mobile app.
-3. Record the result per device in `docs/research/01-github-rendering.md` section 8.
-4. Update the row in this file: status, test ID and date.
-
-Before pushing, GitHub's public Markdown API (`POST https://api.github.com/markdown`, no login needed) shows what the sanitiser keeps. That's a quick first check, not a verdict: it doesn't show how the page looks on a phone or in the app.
+Every **Works** and **Broken** status above comes from a test the ProofMD maintainers ran on github.com. This table is the record. If you need a technique this file doesn't list, treat it as **Unverified**: build a fallback, and tell the owner. A quick check of what the sanitiser keeps: `shoot.py --page README.md`, which renders through GitHub's Markdown API.
 
 ### Results so far
 
@@ -159,13 +196,3 @@ Before pushing, GitHub's public Markdown API (`POST https://api.github.com/markd
 | T16 | Font embedded in SVG | Works, 2026-12-02 |
 | T17 | Text converted to paths | Works, 2026-12-02 |
 | T18 | Script and API call in SVG | Never runs, 2026-12-02 |
-
-### Still to test
-
-- Everything on a phone browser, Safari, Firefox and the GitHub mobile app.
-- T6: does in-SVG `prefers-color-scheme` follow GitHub's theme or the device?
-- `align="top"` for stacking images without gaps.
-- The exact README column width on desktop.
-- Side-by-side images at phone width.
-- `hspace`, `#gh-dark-mode-only`, and `prefers-reduced-motion` inside an SVG.
-- Whether large SVGs (over 500 KB) are slow or refused through GitHub.
