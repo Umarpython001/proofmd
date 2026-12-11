@@ -42,9 +42,27 @@ In every mode, also ask:
 
 - the one thing a visitor should remember an hour after leaving (this becomes the THESIS and the first viewport);
 - what must stay untouched (a bio line they wrote, a link, a banner they love);
-- what would make a polished result feel wrong to them.
+- what would make a polished result feel wrong to them;
+- **which activity charts to add** (see below).
+
+### Activity charts: always suggest, never add unasked
+
+Almost every ProofMD README should show the owner's GitHub activity. Always offer it, in this step, as one multi-select question with the contribution snake first and recommended:
+
+- **Contribution snake (Recommended):** their own contribution graph, eaten by a snake in the direction's colours. Made by a workflow in their repo (`github-rendering.md` section 7).
+- **Stats card:** stars, commits, PRs, issues.
+- **Top languages:** a compact language bar.
+- **Streak:** current and longest contribution streak.
+
+Show what each one is in a few words, and mention that the cards load from someone else's server while the snake is built in their own repo. Add only what they tick. If they tick nothing, add nothing and don't ask again. If the owner's current README already has a snake (even a broken or borrowed one), say so and offer to fix it.
+
+Record the answer with `ledger.py decide "activity: snake, top languages"`. In the build, charts form one **Activity** module (`skeletons.md` M19) after the work: projects and experience come first. Colour every chart from the direction's palette, in a light/dark `<picture>` pair, so it belongs to the world rather than sitting on top of it.
 
 Ask product questions only. Never ask for colours, fonts or "which style do you like: minimal, retro, neon?", and never describe a look in a question. A look you name in a question is the look the answer confirms, and it will be your default, not theirs.
+
+The "remember" answer usually ends up on the page as the thesis line. Record it right away (`ledger.py add thesis "<their words>" --source interview:remember`) so it's an approved claim, not something the critique has to question. Record kept widgets the same way (`ledger.py decide "keep stats + streak cards, view counter at the top"`).
+
+To save a round, the visitor question (step 2) can go in the same structured question as the ledger approval, and step 3's questions in the next one.
 
 ## 4. The rut
 
@@ -52,7 +70,7 @@ These are what profile READMEs default to. Never offer them as candidates unless
 
 - "Hi there 👋, I'm …" opening, a typing-text SVG, a wave or gradient banner from a hosted service.
 - A wall of technology badges with no evidence behind them.
-- Stat cards, streak counters, trophies, the contribution snake, visitor counters, stacked one under another.
+- Stat cards, streak counters, trophies, visitor counters, stacked one under another in default colours. (The contribution snake and the activity charts are offered in step 3; once the owner says yes, they're part of the brief, built in the world's colours.)
 - "Currently learning / ask me about / fun fact" bullet lists, a closing quote.
 
 Its predictable opposite is also the rut:
