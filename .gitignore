@@ -40,5 +40,12 @@ scratch/
 Thumbs.db
 desktop.ini
 
-# Practice runs and references: kept locally, not on GitHub
+# Maintainer-only material: kept locally, not on GitHub.
+# Only the skill (skills/) and the root docs are published.
 practice/
+docker/
+docs/
+tests/
+
+# Output of local ProofMD runs
+.proofmd/
