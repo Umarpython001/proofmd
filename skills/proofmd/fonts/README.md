@@ -11,4 +11,4 @@ These are modified (subset) versions of the original fonts, redistributed under 
 
 If a direction needs a voice none of these has, download an OFL font from Google Fonts and embed it whole as base64 `@font-face`. Without a subsetting tool the file is larger, so use it for few lines, or draw those lines as outlines in another font. Credit any font you add in the SVG's comment.
 
-Maintainers rebuild this folder with `practice/shared/build_font_pack.py` in the ProofMD repo; the skill never needs that script.
+The maintainer rebuilds this folder with a local script that isn't part of the published repo; the skill never needs it. To suggest a font, open an issue with its name and licence.
